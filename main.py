@@ -52,6 +52,8 @@ def check_entry() -> None:
         raise ValueError("entry must be exactly one sentence")
     if any(mark in ENTRY for mark in "!?"):
         raise ValueError("entry must not hide a second sentence")
+    if "  " in ENTRY or "\t" in ENTRY:
+        raise ValueError("entry must use single spaces only")
     if len(ENTRY.encode("utf-8")) > MAX_ENTRY_CHARS:
         raise ValueError("entry bytes exceed the bounty gate")
     digest = hashlib.sha256(ENTRY.encode("utf-8")).hexdigest()
